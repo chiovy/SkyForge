@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyForge：航空飞行器创造工坊</title>
+  <meta name="description" content="SkyForge 是一个航空主题单页互动 Demo，支持飞行器组装、性能计算、飞行动画展示和云层穿越挑战。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-background">
+    <div class="stars"></div>
+    <div class="cloud cloud-a"></div>
+    <div class="cloud cloud-b"></div>
+    <div class="cloud cloud-c"></div>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="hero glass-panel">
+      <div>
+        <p class="eyebrow">Aero Creative Demo</p>
+        <h1>SkyForge：航空飞行器创造工坊</h1>
+        <p class="subtitle">自由组装你的飞行器，让想象真正起飞</p>
+      </div>
+      <p class="hero-copy">
+        SkyForge 是一款面向航空科普与创意互动的飞行器创造工坊。玩家可以自由选择机身、机翼、动力系统、颜色和任务用途，搭建属于自己的飞机，并通过飞行动画和飞行挑战体验不同设计对飞行性能的影响。作品希望让用户在轻松的游戏过程中理解飞机结构、动力系统和飞行任务之间的关系，感受从想象到起飞的创造力量。
+      </p>
+      <div class="hero-badges">
+        <span>设计影响性能</span>
+        <span>性能影响飞行</span>
+        <span>创意呼应万物起飞</span>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <aside class="builder-panel glass-panel">
+        <div class="panel-title">
+          <h2>飞机组装区</h2>
+          <p>选择不同部件，实时生成你的飞行器。</p>
+        </div>
+        <div class="option-group" data-group="bodyType">
+          <h3>机身类型</h3>
+          <div class="option-grid" id="bodyTypeOptions"></div>
+        </div>
+        <div class="option-group" data-group="wingType">
+          <h3>机翼类型</h3>
+          <div class="option-grid" id="wingTypeOptions"></div>
+        </div>
+        <div class="option-group" data-group="engineType">
+          <h3>动力系统</h3>
+          <div class="option-grid" id="engineTypeOptions"></div>
+        </div>
+        <div class="option-group" data-group="color">
+          <h3>颜色涂装</h3>
+          <div class="option-grid color-grid" id="colorOptions"></div>
+        </div>
+        <div class="option-group" data-group="missionType">
+          <h3>任务用途</h3>
+          <div class="option-grid" id="missionTypeOptions"></div>
+        </div>
+      </aside>
+
+      <section class="preview-panel glass-panel">
+        <div class="panel-title">
+          <h2>飞机实时预览</h2>
+          <p>不同部件会改变外形、动力感和科幻气质。</p>
+        </div>
+        <div class="aircraft-stage" id="aircraftStage" aria-label="飞行器伪3D展示舱，可按住拖动旋转查看">
+          <div class="hud-ring hud-ring-a"></div>
+          <div class="hud-ring hud-ring-b"></div>
+          <div class="contrail contrail-a"></div>
+          <div class="contrail contrail-b"></div>
+          <div class="preview-motion-layer" id="previewMotionLayer">
+            <div class="preview-specular" id="previewSpecular"></div>
+            <svg id="aircraftShadowLayer" class="aircraft-shadow-layer" viewBox="0 0 640 360" aria-hidden="true">
+              <g id="previewShadowGroup"></g>
+            </svg>
+            <svg id="aircraftDepthLayer" class="aircraft-depth-layer" viewBox="0 0 640 360" aria-hidden="true">
+              <g id="previewDepthGroup"></g>
+            </svg>
+            <svg id="aircraftFarSideLayer" class="aircraft-side-layer aircraft-side-far-layer" viewBox="0 0 640 360" aria-hidden="true">
+              <g id="previewFarSideGroup"></g>
+            </svg>
+            <svg id="aircraftNearSideLayer" class="aircraft-side-layer aircraft-side-near-layer" viewBox="0 0 640 360" aria-hidden="true">
+              <g id="previewNearSideGroup"></g>
+            </svg>
+            <svg id="aircraftPreview" viewBox="0 0 640 360" aria-label="飞机预览">
+              <defs>
+                <linearGradient id="bodyShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"></stop>
+                  <stop offset="100%" stop-color="#8fc4ff" stop-opacity="0.25"></stop>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="blur"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+              </defs>
+              <g id="previewAircraftGroup"></g>
+            </svg>
+            <div class="preview-particles" aria-hidden="true">
+              <span class="preview-particle particle-a"></span>
+              <span class="preview-particle particle-b"></span>
+              <span class="preview-particle particle-c"></span>
+              <span class="preview-particle particle-d"></span>
+            </div>
+          </div>
+          <div class="preview-hint">按住拖动旋转飞行器，双击重置角度</div>
+          <div class="preview-caption">
+            <div>
+              <span class="caption-label">当前型号</span>
+              <strong id="craftName">天空旅者 Mk-I</strong>
+            </div>
+            <div>
+              <span class="caption-label">飞行定位</span>
+              <strong id="craftFocus">稳定巡航平台</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="stats-panel glass-panel">
+        <div class="panel-title">
+          <h2>性能参数面板</h2>
+          <p>部件搭配会动态改变关键飞行指标。</p>
+        </div>
+        <div class="stat-list" id="statList"></div>
+        <div class="score-card">
+          <span>综合飞行指数</span>
+          <strong id="totalScore">0</strong>
+          <small id="scoreTag">初始化中</small>
+        </div>
+        <div class="science-panel">
+          <h3>航空科普解释区</h3>
+          <p id="scienceHeadline">等待生成飞行分析...</p>
+          <div id="scienceList" class="science-list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="flight-section glass-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Flight Motion</p>
+          <h2>飞行轨迹与动画展示</h2>
+        </div>
+        <div class="control-actions">
+            <button id="startFlightBtn" class="primary-btn" type="button">开始飞行</button>
+            <button id="resetFlightBtn" class="secondary-btn" type="button">重置演示</button>
+        </div>
+      </div>
+      <div class="trajectory-toolbar" id="trajectoryToolbar"></div>
+      <div class="flight-arena" id="flightArena">
+        <div class="arena-skyline"></div>
+        <div class="arena-cloud arena-cloud-a"></div>
+        <div class="arena-cloud arena-cloud-b"></div>
+        <div class="runway"></div>
+        <div class="flight-trace flight-trace-a"></div>
+        <div class="flight-trace flight-trace-b"></div>
+        <div class="speed-lines" id="speedLines"></div>
+        <div class="flight-status" aria-live="polite">
+          <span id="flightModeLabel">轨迹模式：起飞爬升</span>
+          <span id="flightHint">点击开始飞行，观察飞行动作与视觉效果。</span>
+        </div>
+        <svg id="flightPlane" class="flight-plane" viewBox="0 0 320 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="bodyShineFlight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"></stop>
+              <stop offset="100%" stop-color="#8fc4ff" stop-opacity="0.25"></stop>
+            </linearGradient>
+            <filter id="glowFlight">
+              <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="flightAircraftGroup"></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="game-grid">
+      <section class="challenge-panel glass-panel">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Mini Game</p>
+            <h2>云层穿越挑战</h2>
+          </div>
+          <div class="control-actions">
+            <button id="startChallengeBtn" class="primary-btn" type="button">开始挑战</button>
+            <button id="restartChallengeBtn" class="secondary-btn" type="button">重新开始</button>
+          </div>
+        </div>
+        <div class="challenge-intro">
+          <div class="info-chip">操作：键盘 ↑ ↓ 控制飞机上下移动</div>
+          <div class="info-chip">目标：未碰撞即可持续飞行，碰到障碍才结束</div>
+          <div class="info-chip">配置越合理，生存距离越长</div>
+        </div>
+        <canvas id="gameCanvas" width="960" height="360"></canvas>
+        <div class="game-overlay" id="gameOverlay" aria-live="polite">
+          <div class="overlay-card">
+            <h3>云层穿越挑战</h3>
+            <p id="overlayText">准备起飞。未碰撞就能持续飞行，碰到障碍时才会结束挑战。</p>
+            <button id="overlayActionBtn" class="primary-btn" type="button">进入挑战</button>
+          </div>
+        </div>
+        <div class="game-hud" aria-live="polite">
+          <div><span>距离</span><strong id="distanceValue">0 m</strong></div>
+          <div><span>燃油</span><strong id="fuelValue">100%</strong></div>
+          <div><span>碰撞</span><strong id="collisionValue">0</strong></div>
+          <div><span>状态</span><strong id="gameStateValue">待命</strong></div>
+        </div>
+      </section>
+
+      <aside class="result-panel glass-panel">
+        <div class="panel-title">
+          <h2>游戏结果评分区</h2>
+          <p>展示设计方案是否真正适合任务与飞行挑战。</p>
+        </div>
+        <div class="result-card" aria-live="polite">
+          <div class="result-score">
+            <span>最终评分</span>
+            <strong id="finalScoreValue">0</strong>
+          </div>
+          <p id="rankLabel">等待挑战开始</p>
+        </div>
+        <div class="result-list" id="resultList"></div>
+        <div class="pitch-points">
+          <h3>说明</h3>
+          <ul>
+            <li>不是简单换皮，而是部件设计影响性能。</li>
+            <li>性能参数会反馈到飞行动画与小游戏中。</li>
+            <li>航空科普解释同步说明设计原理。</li>
+            <li>飞行轨迹与挑战关卡体现航空运动美感。</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="project-notes glass-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Project Notes</p>
+          <h2>项目说明与资源标注</h2>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <article class="note-card">
+          <h3>技术实现</h3>
+          <p>项目基于原生 HTML、CSS、JavaScript 构建，不依赖前端框架或复杂图形库，飞机预览使用 SVG，小游戏使用 Canvas。</p>
+        </article>
+        <article class="note-card">
+          <h3>外部资源</h3>
+          <p>页面仅引入 Google Fonts 提供的 Orbitron 与 Noto Sans SC 字体，无其他第三方脚本库或 UI 组件依赖。</p>
+        </article>
+        <article class="note-card">
+          <h3>可维护性</h3>
+          <p>核心数据、性能规则、预览模型、飞行动画与小游戏逻辑均集中在独立模块中，便于后续继续换装、扩展玩法或补充答辩内容。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
